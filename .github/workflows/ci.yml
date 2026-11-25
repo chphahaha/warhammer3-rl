@@ -1,0 +1,32 @@
+name: Windows deployment checks
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deployment:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and validate without the game
+        shell: pwsh
+        run: .\setup.ps1 -SkipGame
+      - name: Build portable distribution
+        shell: pwsh
+        run: .\run.ps1 bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: warhammer3-rl-windows
+          path: dist/*
+          if-no-files-found: error

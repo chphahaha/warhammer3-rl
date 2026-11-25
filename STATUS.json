@@ -1,0 +1,38 @@
+{
+  "collected_steps": 143,
+  "optimizer_epochs": 8,
+  "rollout_size": 64,
+  "parameter_absolute_change": 58.14207568097481,
+  "checkpoint": "models/land-baseline-002.zip",
+  "requested_steps": 512,
+  "training_complete": false,
+  "next_stage": "expert replay imitation learning",
+  "expert_data_available": false,
+  "episodes": [
+    {
+      "session": "1795590016_table0000000162BD7A10",
+      "game_seconds": 253.8,
+      "winner": 2,
+      "orders": 3,
+      "tactic": "ranged_spacing",
+      "steps": 78,
+      "reward": -0.9959421896209305,
+      "wall_seconds": 98.03099999999904,
+      "terminal": true,
+      "truncated": false
+    },
+    {
+      "session": "1795590272_table000000012EAFFB58",
+      "game_seconds": 195.2,
+      "winner": 2,
+      "orders": 7,
+      "tactic": "focus_weak",
+      "steps": 60,
+      "reward": -0.9960685944350436,
+      "wall_seconds": 75.54699999999866,
+      "terminal": true,
+      "truncated": false
+    }
+  ],
+  "original_run_checkpoint": "runs/land-baseline-002/interrupted.zip"
+}

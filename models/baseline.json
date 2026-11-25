@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "file": "models/land-baseline-002.zip",
+  "sha256": "915f1c98d5c12fa2bb3eff939dddbecfc359de769e6220b407a27ea1cc73b45a",
+  "algorithm": "PPO",
+  "policy_scope": "seven tactical macros",
+  "observation_size": 1179,
+  "action_count": 7,
+  "collected_steps": 143,
+  "steps_in_completed_rollouts": 128,
+  "optimizer_epochs": 8,
+  "completed_battles": 2,
+  "wins": 0,
+  "losses": 2,
+  "competitive_strength_verified": false,
+  "expert_imitation_trained": false,
+  "game_version_tested": "9.0.5 Build 51143.4399233",
+  "cpu_inference": true
+}

@@ -1,0 +1,23 @@
+# Per-computer paths and active game transport
+config.local.json
+install.json
+runtime/
+*.pack
+
+# Environments, downloads and caches
+.venv/
+.tools/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+*.log
+
+# Raw demonstrations and training outputs stay local until deliberately exported
+runs/
+demonstrations/
+*.replay
+dist/
+.DS_Store
+Thumbs.db
