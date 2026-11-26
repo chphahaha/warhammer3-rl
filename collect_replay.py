@@ -26,8 +26,8 @@ def main():
     bridge=Bridge(timeout=30)
     print('Waiting for the selected replay in observe mode...',flush=True)
     state=bridge.wait(lambda s:s['mode']=='observe' and s.get('replay') is True)
-    if state['battle_type']!='land_normal':
-        raise SystemExit('The demonstration curriculum currently expects an ordinary land battle')
+    if state['battle_type'] not in ('land_normal','conquest'):
+        raise SystemExit('The demonstration curriculum expects a land or conquest battle')
     folder=ROOT/'demonstrations'/f"{digest[:12]}-{time.strftime('%Y%m%d-%H%M%S')}"
     folder.mkdir(parents=True,exist_ok=False)
     metadata={'source_name':args.source.name,'source_sha256':digest,'expert_alliance':args.expert_alliance,

@@ -30,6 +30,13 @@ def check(no_game=False, root=ROOT):
     model = root / manifest['file']
     actual_hash = hashlib.sha256(model.read_bytes()).hexdigest() if model.is_file() else 'missing'
     record('Baseline checkpoint SHA-256', actual_hash == manifest['sha256'], actual_hash)
+    selected=root/'models/manifest.json'
+    if selected.is_file():
+        for item in json.loads(selected.read_text(encoding='utf-8'))['files']:
+            path=(root/item['file']).resolve()
+            valid=path.is_relative_to((root/'models').resolve()) and path.is_file()
+            actual=hashlib.sha256(path.read_bytes()).hexdigest() if valid else 'missing or invalid path'
+            record('Selected artifact: '+item['file'],actual==item['sha256'],actual)
     if not no_game:
         from pathlib import Path
         config = read_config(root)

@@ -1,0 +1,138 @@
+{
+  "replays": [
+    {
+      "group": 0,
+      "source": "2026-09-27_21_18_28_平准书(黑暗精灵DE)_vs_kevinside(高等精灵HE).replay",
+      "sha256": "f7e6fa127f56ed0b0a02aab3f18e03fd38eb45b4f88580ac94b9e7f6512105e6",
+      "frames": 676,
+      "events": 339,
+      "samples": 290,
+      "labels": {
+        "move_event": 153,
+        "attack_event": 79,
+        "continuation": 58
+      },
+      "mean_move_quantization_error_m": 29.405501721758164
+    },
+    {
+      "group": 1,
+      "source": "2026-09-27_22_06_36_SansOO0(古墓王TK)_vs_kevinside(斯卡文鼠人SKV).replay",
+      "sha256": "ac67189a9ee9b73013c453bdcc251fbe1e6b698f58162a8d90d4b3a61a7906b4",
+      "frames": 721,
+      "events": 649,
+      "samples": 436,
+      "labels": {
+        "attack_event": 94,
+        "move_event": 255,
+        "continuation": 87
+      },
+      "mean_move_quantization_error_m": 25.660579679169455
+    },
+    {
+      "group": 2,
+      "source": "2026-09-27_22_22_47_kevinside(帝国EMP)_vs_SansOO0(高等精灵HE).replay",
+      "sha256": "5136171a46ff15f43bbb3488ad2c67bc52bd464336271a2e60869a861672fc99",
+      "frames": 633,
+      "events": 487,
+      "samples": 322,
+      "labels": {
+        "move_event": 180,
+        "attack_event": 78,
+        "continuation": 64
+      },
+      "mean_move_quantization_error_m": 20.760665995794234
+    },
+    {
+      "group": 3,
+      "source": "2026-09-27_22_29_47_554725(亡灵军团)_vs_风之旅者(帝国EMP).replay",
+      "sha256": "12eaf694e3ac615f141cc1d892a735ed18f57cf9a8ef2bb57eb8ad7e5fc96ec7",
+      "frames": 1553,
+      "events": 1251,
+      "samples": 1038,
+      "labels": {
+        "move_event": 700,
+        "attack_event": 131,
+        "continuation": 207
+      },
+      "mean_move_quantization_error_m": 31.03818899801661
+    },
+    {
+      "group": 4,
+      "source": "2026-09-27_22_56_53_风之旅者(混沌恶魔DOC)_vs_554725(古墓王TK).replay",
+      "sha256": "c8a46e04a1e23bc5cc8ac25a0df15e5a35248101f842b9dceaaf91db24b23b2e",
+      "frames": 1357,
+      "events": 1316,
+      "samples": 820,
+      "labels": {
+        "attack_event": 147,
+        "move_event": 509,
+        "continuation": 164
+      },
+      "mean_move_quantization_error_m": 25.17486532114778
+    },
+    {
+      "group": 5,
+      "source": "2026-09-27_23_21_23_554725(震旦天朝GC)_vs_风之旅者(诺斯卡NC).replay",
+      "sha256": "90d3a852feaad43cf33f4cc9d8310d83a4e262cf840d156b70cfa5168c77e730",
+      "frames": 1632,
+      "events": 1269,
+      "samples": 777,
+      "labels": {
+        "attack_event": 131,
+        "move_event": 491,
+        "continuation": 155
+      },
+      "mean_move_quantization_error_m": 23.36361511221581
+    },
+    {
+      "group": 6,
+      "source": "2026-09-27_23_51_56_kevinside(纳垢N)_vs_554725(蜥蜴人LM).replay",
+      "sha256": "fa36c3eebee064d49d403f5dc671a753ece3684028653b5395e7288e980174fa",
+      "frames": 991,
+      "events": 518,
+      "samples": 327,
+      "labels": {
+        "move_event": 154,
+        "attack_event": 108,
+        "continuation": 65
+      },
+      "mean_move_quantization_error_m": 25.542319896091282
+    },
+    {
+      "group": 7,
+      "source": "2026-09-28_00_14_22_554725(矮人DW)_vs_kevinside(帝国EMP).replay",
+      "sha256": "aaf5c3ad9597ddee587db5abb01eaf026ca5ff0e0d293274fd3863e3565b75b3",
+      "frames": 949,
+      "events": 451,
+      "samples": 243,
+      "labels": {
+        "attack_event": 101,
+        "move_event": 94,
+        "continuation": 48
+      },
+      "mean_move_quantization_error_m": 38.02518836587055
+    },
+    {
+      "group": 8,
+      "source": "2026-09-28_00_28_38_554725(混沌勇士CW)_vs_kevinside(高等精灵HE).replay",
+      "sha256": "3f0af27290d08f18c40107a624bf59abd62aef23020a2483ed4d2927659d0ff2",
+      "frames": 1052,
+      "events": 728,
+      "samples": 466,
+      "labels": {
+        "move_event": 285,
+        "attack_event": 88,
+        "continuation": 93
+      },
+      "mean_move_quantization_error_m": 21.61633539732277
+    }
+  ],
+  "samples": 4719,
+  "label_method": "state-change plus command-event corroboration; coarse inferred labels",
+  "limitations": [
+    "issuing unit inferred",
+    "movement quantized",
+    "abilities/formations not modeled",
+    "replay version compatibility not guaranteed"
+  ]
+}

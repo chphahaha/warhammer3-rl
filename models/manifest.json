@@ -1,0 +1,29 @@
+{
+  "policy_version": "unit-candidates-v1",
+  "files": [
+    {
+      "file": "models/expert-v1/bc-report.json",
+      "sha256": "b385fc6a0c0460a39b6cadb498a038dd998823f212c938c7414a431aeaac64d5"
+    },
+    {
+      "file": "models/expert-v1/bc-validation.pt",
+      "sha256": "8107d165857e5e665e5cf4a980823f96f6e16d0f3ded6e95ea26ab4b962042c7"
+    },
+    {
+      "file": "models/expert-v1/expert-bc.pt",
+      "sha256": "4de2766cb16ccb47fa9a018c5113475f04a7c069f124afffc004f1dbc0e88bb7"
+    },
+    {
+      "file": "models/expert-v2/bc-report.json",
+      "sha256": "72ebb281eb0c384868c268d0105bd7c69bfb55808f22e267058189a22a611744"
+    },
+    {
+      "file": "models/expert-v2/bc-validation.pt",
+      "sha256": "f11ca9182f802f93491cad2872a3cedb986bf68b25939665d758fd7567150c3a"
+    },
+    {
+      "file": "models/expert-v2/expert-bc.pt",
+      "sha256": "56637e51c54e79684279760110ce937fffd89e1abebd8b053cab795cf86cc3af"
+    }
+  ]
+}

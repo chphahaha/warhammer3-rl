@@ -1,4 +1,4 @@
-"""Build a source + baseline distribution, excluding machine state and credentials."""
+"""Build source + selected checkpoints, excluding machine state and credentials."""
 import argparse
 import hashlib
 import json
@@ -28,6 +28,16 @@ def source_files(root=ROOT):
                     yield path
     for name in sorted(MODEL_FILES):
         yield root / name
+    manifest_path=root/'models/manifest.json'
+    if manifest_path.is_file():
+        yield manifest_path
+        manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
+        for item in manifest['files']:
+            path=(root/item['file']).resolve()
+            if not path.is_relative_to((root/'models').resolve()):
+                raise ValueError('A selected model file must stay inside models/')
+            if item['file'] not in MODEL_FILES:
+                yield path
 
 
 def build_bundle(output=None, root=ROOT):

@@ -1,0 +1,206 @@
+{
+  "replays": 9,
+  "frames": 9564,
+  "events": 7008,
+  "all_complete": true,
+  "unknown_engine_winners": 5,
+  "items": [
+    {
+      "source_name": "2026-09-27_21_18_28_平准书(黑暗精灵DE)_vs_kevinside(高等精灵HE).replay",
+      "source_sha256": "f7e6fa127f56ed0b0a02aab3f18e03fd38eb45b4f88580ac94b9e7f6512105e6",
+      "session": "1795666816_table0000000005BC6590",
+      "capture_path": "runtime\\replay_1795666816_table0000000005BC6590.jsonl",
+      "source_verified_in_ui": true,
+      "learn_alliances": [
+        1,
+        2
+      ],
+      "map_display_name": "尸斑荒原",
+      "battle_type": "conquest",
+      "status": "complete",
+      "frames": 676,
+      "first_ms": 100,
+      "last_ms": 342100,
+      "winner": 1,
+      "archive": "demonstrations/f7e6fa127f56/states.jsonl.gz",
+      "capture_sha256": "be0055d11f263730662fd8e89044d0915c71b5dab32634e312133fde7046e62a",
+      "command_events": 339
+    },
+    {
+      "source_name": "2026-09-27_23_21_23_554725(震旦天朝GC)_vs_风之旅者(诺斯卡NC).replay",
+      "source_sha256": "90d3a852feaad43cf33f4cc9d8310d83a4e262cf840d156b70cfa5168c77e730",
+      "session": "1795667072_table000000012FC4E560",
+      "capture_path": "runtime/replay_1795667072_table000000012FC4E560.jsonl",
+      "source_verified_in_ui": true,
+      "roster_matches_replay_string_table": true,
+      "learn_alliances": [
+        1,
+        2
+      ],
+      "battle_type": "conquest",
+      "status": "complete",
+      "frames": 1632,
+      "first_ms": 100,
+      "last_ms": 815600,
+      "winner": null,
+      "end_evidence": "replay_end_dialog_observed",
+      "archive": "demonstrations/90d3a852feaa/states.jsonl.gz",
+      "capture_sha256": "0b7bfee6a43d4045261057d4ac8ff6dfd733108f3b4a491df4f7fa7fc90fd438",
+      "command_events": 1269
+    },
+    {
+      "source_name": "2026-09-27_22_56_53_风之旅者(混沌恶魔DOC)_vs_554725(古墓王TK).replay",
+      "source_sha256": "c8a46e04a1e23bc5cc8ac25a0df15e5a35248101f842b9dceaaf91db24b23b2e",
+      "session": "1795667200_table00000001F964CD10",
+      "capture_path": "runtime/replay_1795667200_table00000001F964CD10.jsonl",
+      "source_verified_in_ui": true,
+      "roster_matches_replay_string_table": true,
+      "learn_alliances": [
+        1,
+        2
+      ],
+      "battle_type": "conquest",
+      "status": "complete",
+      "frames": 1357,
+      "first_ms": 100,
+      "last_ms": 677500,
+      "winner": 2,
+      "end_evidence": "engine_complete",
+      "archive": "demonstrations/c8a46e04a1e2/states.jsonl.gz",
+      "capture_sha256": "1cc785db12691db9a2b25d282e66c14faf6cce1d1d1674a832e462bbe9a30a9e",
+      "command_events": 1316
+    },
+    {
+      "source_name": "2026-09-27_22_29_47_554725(亡灵军团)_vs_风之旅者(帝国EMP).replay",
+      "source_sha256": "12eaf694e3ac615f141cc1d892a735ed18f57cf9a8ef2bb57eb8ad7e5fc96ec7",
+      "session": "1795667328_table00000000EE9F8AE0",
+      "capture_path": "runtime/replay_1795667328_table00000000EE9F8AE0.jsonl",
+      "source_verified_in_ui": true,
+      "roster_matches_replay_string_table": true,
+      "learn_alliances": [
+        1,
+        2
+      ],
+      "battle_type": "conquest",
+      "status": "complete",
+      "frames": 1553,
+      "first_ms": 100,
+      "last_ms": 776000,
+      "winner": null,
+      "end_evidence": "replay_end_dialog_observed",
+      "archive": "demonstrations/12eaf694e3ac/states.jsonl.gz",
+      "capture_sha256": "f15a8f790fce83c6fba9791cd03f7c4f80695c328aa27abb89463c8e9df24710",
+      "command_events": 1251
+    },
+    {
+      "source_name": "2026-09-27_22_22_47_kevinside(帝国EMP)_vs_SansOO0(高等精灵HE).replay",
+      "source_sha256": "5136171a46ff15f43bbb3488ad2c67bc52bd464336271a2e60869a861672fc99",
+      "session": "1795667584_table00000000EE986708",
+      "capture_path": "runtime/replay_1795667584_table00000000EE986708.jsonl",
+      "source_verified_in_ui": true,
+      "roster_matches_replay_string_table": true,
+      "learn_alliances": [
+        1,
+        2
+      ],
+      "battle_type": "conquest",
+      "status": "complete",
+      "frames": 633,
+      "first_ms": 100,
+      "last_ms": 330200,
+      "winner": 2,
+      "end_evidence": "engine_complete",
+      "archive": "demonstrations/5136171a46ff/states.jsonl.gz",
+      "capture_sha256": "3e01598d04807d151922401019845cc8ebb15693a0dcbab1fe9b86151c76ca80",
+      "command_events": 487
+    },
+    {
+      "source_name": "2026-09-27_22_06_36_SansOO0(古墓王TK)_vs_kevinside(斯卡文鼠人SKV).replay",
+      "source_sha256": "ac67189a9ee9b73013c453bdcc251fbe1e6b698f58162a8d90d4b3a61a7906b4",
+      "session": "1795667712_table00000000EE698270",
+      "capture_path": "runtime/replay_1795667712_table00000000EE698270.jsonl",
+      "source_verified_in_ui": true,
+      "roster_matches_replay_string_table": true,
+      "learn_alliances": [
+        1,
+        2
+      ],
+      "battle_type": "conquest",
+      "status": "complete",
+      "frames": 721,
+      "first_ms": 100,
+      "last_ms": 424200,
+      "winner": 2,
+      "end_evidence": "engine_complete",
+      "archive": "demonstrations/ac67189a9ee9/states.jsonl.gz",
+      "capture_sha256": "74049392ee496911af618718105cf89cff19d7e31a4af13ca4c2765611c29904",
+      "command_events": 649
+    },
+    {
+      "source_name": "2026-09-28_00_28_38_554725(混沌勇士CW)_vs_kevinside(高等精灵HE).replay",
+      "source_sha256": "3f0af27290d08f18c40107a624bf59abd62aef23020a2483ed4d2927659d0ff2",
+      "session": "1795667840_table00000001F96DDEF0",
+      "capture_path": "runtime/replay_1795667840_table00000001F96DDEF0.jsonl",
+      "source_verified_in_ui": true,
+      "roster_matches_replay_string_table": true,
+      "learn_alliances": [
+        1,
+        2
+      ],
+      "battle_type": "conquest",
+      "status": "complete",
+      "frames": 1052,
+      "first_ms": 100,
+      "last_ms": 525100,
+      "winner": null,
+      "end_evidence": "replay_end_dialog_observed",
+      "archive": "demonstrations/3f0af27290d0/states.jsonl.gz",
+      "capture_sha256": "53d070454c791e65335bb8d1314b0a2a09fcda7daa33fc463f87874c2814945e",
+      "command_events": 728
+    },
+    {
+      "source_name": "2026-09-28_00_14_22_554725(矮人DW)_vs_kevinside(帝国EMP).replay",
+      "source_sha256": "aaf5c3ad9597ddee587db5abb01eaf026ca5ff0e0d293274fd3863e3565b75b3",
+      "session": "1795667968_table00000000EE723F20",
+      "capture_path": "runtime/replay_1795667968_table00000000EE723F20.jsonl",
+      "source_verified_in_ui": true,
+      "roster_matches_replay_string_table": true,
+      "learn_alliances": [
+        1,
+        2
+      ],
+      "battle_type": "conquest",
+      "status": "complete",
+      "frames": 949,
+      "first_ms": 100,
+      "last_ms": 473800,
+      "winner": null,
+      "end_evidence": "replay_end_dialog_observed",
+      "archive": "demonstrations/aaf5c3ad9597/states.jsonl.gz",
+      "capture_sha256": "5b58ad3d9daf2a7af4a6489cff551b1d89bdb0175bd322a906e62581b59a85f0",
+      "command_events": 451
+    },
+    {
+      "source_name": "2026-09-27_23_51_56_kevinside(纳垢N)_vs_554725(蜥蜴人LM).replay",
+      "source_sha256": "fa36c3eebee064d49d403f5dc671a753ece3684028653b5395e7288e980174fa",
+      "session": "1795668224_table00000000EE9A6850",
+      "capture_path": "runtime/replay_1795668224_table00000000EE9A6850.jsonl",
+      "source_verified_in_ui": true,
+      "roster_matches_replay_string_table": true,
+      "learn_alliances": [
+        1,
+        2
+      ],
+      "battle_type": "conquest",
+      "status": "complete",
+      "frames": 991,
+      "first_ms": 100,
+      "last_ms": 494600,
+      "winner": null,
+      "end_evidence": "replay_end_dialog_observed",
+      "archive": "demonstrations/fa36c3eebee0/states.jsonl.gz",
+      "capture_sha256": "c8ede510696de09f592c6088d867caf49c694526f7776d6e578cdfa885f1a72f",
+      "command_events": 518
+    }
+  ]
+}

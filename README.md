@@ -1,8 +1,8 @@
 # Warhammer III PvP AI
 
-面向私人 AI PvP 比赛的《全面战争：战锤 III》真实游戏训练项目。规则为**普通陆战，击败敌军获胜**，允许 Mod 和完整状态读取。
+面向私人 AI PvP 比赛的《全面战争：战锤 III》真实游戏训练项目，允许 Mod 和完整状态读取。2026-11-26 的训练目标更新为**征服战 + 冰川湖（Glacial Lake）**。
 
-这是早期研究原型。当前 PPO 模型选择 7 种战术宏；143 步交互，两个完整 rollout、8 个优化 epoch，2 场完整对局均告负。**尚未达到比赛水平；尚无专家数据和模仿学习模型。** 详细状态见 [STATUS.json](STATUS.json)。
+这是早期研究原型，**尚未达到比赛水平**。九场高手回放已经在游戏中播放并采集双方状态：9,564 帧、7,008 条命令事件，推断出 4,719 条粗粒度动作样本。完成整场划分验证和九场重训后，使用共享单位策略进行真实游戏 PPO 微调。实测结果见 [STATUS.json](STATUS.json)，算法与数据边界见 [docs/EXPERT_PIPELINE.md](docs/EXPERT_PIPELINE.md)。旧版 7 宏普通陆战模型仅作历史保留。
 
 ## 在另一台电脑部署
 
@@ -48,27 +48,38 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1 -SkipGame
 .\run.ps1 status
 ~~~
 
-当前工作重点是先收集高手 .replay。录像观察分支已编写，仍需真实专家录像验证：
+当前专家数据流程已用九场真实回放执行。采集其他回放时：
 
 ~~~powershell
 .\run.ps1 observe
 .\run.ps1 clear-stop
-# 在游戏中打开指定录像；确认加载的文件与 --source 一致。
-.\run.ps1 collect-replay --source 'D:\Replays\example.replay' --expert-alliance 1 --expert-name '高手姓名'
+.\run.ps1 replay-catalog inventory
+# 在游戏中打开相应原生录像，再绑定其文件名前缀。
+.\run.ps1 replay-catalog bind --prefix '2026-09-27_21_18_28'
+# 播放结束后归档；完整流程见 EXPERT_PIPELINE.md。
+.\run.ps1 replay-catalog finalize
 ~~~
 
-采集器只读状态，不自动恢复可靠的专家操作标签。需要核验目标、命令位置等字段，再做行为克隆。按整场录像划分训练与验证集。
+观察模式只读回放。动作标签由状态变化与命令事件交叉推断，并非完整解析原始玩家指令。七场用于选择训练轮数、两场整场留作验证，然后重新用全部九场拟合；最终九场模型没有独立测试集。
 
-需要主动继续现有 PPO 实验时：
+另一台电脑部署后，可直接评估随版本提供的模仿学习模型。先启用控制，再在游戏创建单人自定义征服战，选择冰川湖及双方配兵，停在部署阶段：
 
 ~~~powershell
 .\run.ps1 enable-train
 .\run.ps1 clear-stop
-# 在游戏中打开一场单人自定义普通陆战，停在部署阶段。
-.\run.ps1 train --resume models/land-baseline-002.zip --steps 4096 --run my-pc-experiment-001
+# 核对游戏 UI 的地图、难度和单位规模后，记录本机当前场景。
+.\run.ps1 record-scenario --confirm-map 'Glacial Lake' --difficulty normal --unit-size normal
+.\run.ps1 evaluate-units --model models/expert-v2/expert-bc.pt --output runs/my-pc-bc-eval --episodes 2
 ~~~
 
-每次实验使用新名称，防止覆盖。评估命令、正常速度试玩和控制边界见 [README.txt](README.txt)。
+强化学习还需要本机处理数据 `demonstrations/processed-v1/dataset.npz`，用于 BC 辅助损失。该数据不随源码分发：从已采集机器复制这一指定文件，或按照专家流程重新采集与处理。然后执行：
+
+~~~powershell
+.\run.ps1 train-units --model models/expert-v2/expert-bc.pt --output runs/my-pc-ppo --restart-first --seconds 3600
+.\run.ps1 evaluate-units --model runs/my-pc-ppo/final.pt --output runs/my-pc-ppo-eval --restart-first --episodes 2
+~~~
+
+每次实验使用新目录，防止覆盖。策略控制移动、攻击、停止、继续命令和向据点移动；技能与法术尚未实现。重新加载会话后会核对阵容，地图目前依赖 UI 核验。若自动重开未生效，需要在游戏结束弹窗点击“重新开始”；脚本等待新会话，超时会停止并保存检查点。
 
 ~~~powershell
 .\run.ps1 stop
@@ -80,7 +91,7 @@ stop 在当前步确认后停止 Python 控制器；release 释放当前战斗�
 
 ## 多台电脑的代码、模型和数据
 
-- **代码与基线模型**：通过私有 GitHub 仓库同步。models/baseline.json 记录模型哈希、接口和训练事实。
+- **代码与选定模型**：通过私有 GitHub 仓库同步。models/manifest.json 记录新模型及报告的 SHA-256；models/baseline.json 保留历史基线。
 - **游戏路径与虚拟环境**：每台电脑独立。config.local.json、install.json、.venv 不提交。
 - **运行现场**：runtime 不同步，避免一台电脑的指令影响另一台电脑。
 - **新训练结果和专家数据**：runs、demonstrations、原始 .replay 默认保留本地。停止采集后可把指定实验目录压缩转移；大数据不随每次代码更新上传。
@@ -99,7 +110,7 @@ stop 在当前步确认后停止 Python 控制器；release 释放当前战斗�
 - 主分支保留可部署版本；用不同分支开发新功能。
 - GitHub Actions 在 Windows 上安装依赖、执行离线测试并构建部署 ZIP。远程 CI 不运行游戏，也不验证实战效果。
 - 运行下面命令生成 dist 中的源码、基线模型和逐文件 SHA-256 清单；不包含账号凭据、运行状态和本机路径配置。
-- 专家模仿学习、单单位策略、法术物品、配兵选择、对手池、自我对弈和多人同步尚待实现。
+- 已实现专家模仿学习、逐单位候选动作策略和真实游戏 PPO。法术物品、配兵选择、对手池、自我对弈和多人同步尚待实现。
 - 项目下一步与算法设计见 [docs/TRAINING_PLAN.md](docs/TRAINING_PLAN.md)。
 - 更新打包版本时修改 VERSION，并发布对应 Git 标签与 Release。仅从自己信任的项目版本加载模型文件。
 

@@ -51,7 +51,9 @@ end
 local session = tostring(os.time()) .. "_" .. tostring({}):gsub("%W", "")
 local last_seq, pending, state_seq, last_error = 0, nil, 0, nil
 local units, controllers = {}, {}
+local recorded_ms, recorded_phase = -100000, nil
 local player_alliance, player_army = bm:local_alliance(), bm:local_army()
+local battle_context = common.get_context_value("BattleRoot")
 local function vector(p)
     return {x=p:get_x(), y=p:get_y(), z=p:get_z()}
 end
@@ -80,6 +82,9 @@ local function snapshot()
                     range=safe(u,"missile_range"), speed=u:fast_speed(),
                     cavalry=u:is_cavalry(), artillery=u:is_artillery(),
                     flying=u:is_currently_flying(), bearing=u:bearing(),
+                    ordered_bearing=safe(u,"ordered_bearing"), ordered_width=safe(u,"ordered_width"),
+                    idle=safe(u,"is_idle"), moving_fast=safe(u,"is_moving_fast"),
+                    under_fire=safe(u,"is_under_missile_attack"),
                     target=safe(u,"current_target") and tostring(safe(safe(u,"current_target"),"unique_ui_id")) or nil,
                     visible=safe(u,"is_visible_to_alliance",alliances:item(player_alliance)),
                     ordered_x=vector(u:ordered_position()).x, ordered_z=vector(u:ordered_position()).z
@@ -101,7 +106,8 @@ local function snapshot()
     return {protocol=1, session=session, seq=state_seq, ack=last_seq,
         pending=pending, error=last_error, mode=mode, unix_time=os.time(),
         time_ms=bm:time_elapsed_ms(), phase=bm:get_current_phase_name(),
-        battle_type=bm:battle_type(), multiplayer=bm:is_multiplayer(), replay=bm:is_replay(),
+        battle_type=bm:battle_type(), battle_name=safe(battle_context,"Call","BattleNameText"),
+        multiplayer=bm:is_multiplayer(), replay=bm:is_replay(),
         player_alliance=player_alliance, player_army=player_army,
         terminal=bm:battle_outcome_decided(), winner=bm:victorious_alliance(),
         remaining_time=bm:remaining_conflict_time(), units=list, points=points}
@@ -115,6 +121,15 @@ local function publish()
     if not f then log("state write: " .. tostring(err)); return end
     local wrote, write_err = pcall(function() f:write(payload); f:close() end)
     if not wrote then log("write: " .. tostring(write_err)); pcall(function() f:close() end) end
+    -- Record in game time so playback acceleration does not skip observations.
+    -- This branch only observes replay execution; it never issues unit orders.
+    if mode=="observe" and state.replay and (state.time_ms-recorded_ms>=500 or state.phase~=recorded_phase) then
+        local capture = io.open(ROOT .. "replay_" .. session .. ".jsonl", "a")
+        if capture then
+            capture:write(payload .. "\n"); capture:close()
+            recorded_ms=state.time_ms; recorded_phase=state.phase
+        end
+    end
 end
 local function controller(id)
     local entry = units[id]
@@ -167,9 +182,11 @@ local function handle(body)
         if bm:get_current_phase_name()=="Deployment" then bm:end_current_battle_phase() end
     elseif op=="reset" and mode=="train" then
         last_seq=seq; publish(); log("reset " .. session)
-        -- Use the current global context expression. The legacy bm wrapper uses
-        -- the old three-argument form of call_context_command.
-        common.call_context_command("BattleRoot.RestartBattle")
+        local restart_context = cco("CcoBattleRoot", "")
+        if not restart_context then error("battle context is unavailable") end
+        log("restart context conquest=" .. tostring(restart_context:Call("IsConquest")))
+        bm:modify_battle_speed(1)
+        restart_context:Call("RestartBattle")
         return
     elseif op=="release" then
         for _,uc in pairs(controllers) do uc:release_control() end
@@ -179,7 +196,10 @@ local function handle(body)
     elseif op=="step" and mode=="train" then
         dt, speed = tonumber(dt), tonumber(speed)
         if not dt or dt<100 or dt>30000 or not speed or speed<0.1 or speed>10 then error("invalid step timing") end
-        if bm:get_current_phase_name()~="Deployed" or bm:battle_outcome_decided() then error("battle is not active") end
+        -- A final engine tick can resolve the battle after the previous paused
+        -- observation. Acknowledge that terminal state without issuing orders.
+        if bm:battle_outcome_decided() then last_seq=seq; publish(); return end
+        if bm:get_current_phase_name()~="Deployed" then error("battle is not active") end
         orders(lines)
         pending=seq
         bm:callback(finish,dt,"codex_rl_step")
@@ -210,5 +230,17 @@ end)
 bm:register_phase_change_callback("VictoryCountdown",function() finish(); publish() end)
 bm:register_phase_change_callback("Complete",publish)
 bm:repeat_real_callback(poll,250,"codex_rl_poll")
+if mode=="observe" and bm:is_replay() then
+    bm:repeat_callback(publish,500,"codex_rl_replay_record")
+    for _,event_name in ipairs({"Move","Move Orientation Width","Move Rotation Angle","Attack Unit","Halt"}) do
+        bm:register_command_handler_callback(event_name,function(event)
+            local target = safe(event,"get_unit")
+            local row = {time_ms=bm:time_elapsed_ms(), name=event_name,
+                target=target and tostring(safe(target,"unique_ui_id")) or nil}
+            local f=io.open(ROOT .. "events_" .. session .. ".jsonl","a")
+            if f then f:write(json(row) .. "\n"); f:close() end
+        end,"codex_rl_observe_" .. event_name)
+    end
+end
 log("loaded " .. session .. " mode=" .. mode)
 publish()

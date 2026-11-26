@@ -1,0 +1,1619 @@
+{
+  "exported_utc": "2026-11-26T05:13:09.674817+00:00",
+  "phase": "training_in_progress",
+  "requested_window_start_utc": "2026-11-26T04:14:10Z",
+  "requested_window_end_utc": "2026-11-26T06:14:10Z",
+  "game_mode": "conquest",
+  "map": "Glacial Lake",
+  "scenario": {
+    "mode": "conquest",
+    "map": "Glacial Lake",
+    "map_zh": "冰川湖",
+    "verified_in_game_ui": true,
+    "verified_utc": "2026-11-26T04:47:00Z",
+    "difficulty": "normal",
+    "unit_size": "normal",
+    "ticket_limit": 600,
+    "game_time_limit_minutes": 60,
+    "own_faction": "Empire",
+    "enemy_faction": "Bretonnia",
+    "opponent": "built-in AI",
+    "game_version": "9.0.5 Build 51143.4399233",
+    "map_verification_method": "selected Conquest category and Glacial Lake map observed in custom-battle UI",
+    "roster": [
+      [
+        1,
+        1,
+        "wh2_dlc13_emp_cha_huntsmarshal_0"
+      ],
+      [
+        1,
+        1,
+        "wh3_dlc25_emp_inf_hochland_long_rifles"
+      ],
+      [
+        1,
+        1,
+        "wh3_dlc25_emp_inf_hochland_long_rifles_ror"
+      ],
+      [
+        1,
+        1,
+        "wh3_dlc25_emp_inf_spearmen_shields_ror"
+      ],
+      [
+        1,
+        1,
+        "wh3_dlc29_emp_cav_knights_panther"
+      ],
+      [
+        1,
+        1,
+        "wh3_dlc29_emp_cav_knights_panther"
+      ],
+      [
+        1,
+        1,
+        "wh3_dlc29_emp_cav_knights_panther"
+      ],
+      [
+        1,
+        1,
+        "wh_dlc04_emp_art_hammer_of_the_witches_0"
+      ],
+      [
+        1,
+        1,
+        "wh_main_emp_cha_wizard_fire_0"
+      ],
+      [
+        1,
+        1,
+        "wh_main_emp_inf_greatswords"
+      ],
+      [
+        1,
+        1,
+        "wh_main_emp_inf_greatswords"
+      ],
+      [
+        1,
+        1,
+        "wh_main_emp_inf_halberdiers"
+      ],
+      [
+        1,
+        1,
+        "wh_main_emp_inf_spearmen_0"
+      ],
+      [
+        1,
+        1,
+        "wh_main_emp_inf_spearmen_0"
+      ],
+      [
+        2,
+        1,
+        "wh_dlc07_brt_cav_questing_knights_0"
+      ],
+      [
+        2,
+        1,
+        "wh_dlc07_brt_cav_royal_pegasus_knights_0"
+      ],
+      [
+        2,
+        1,
+        "wh_dlc07_brt_cha_prophetess_heavens_0"
+      ],
+      [
+        2,
+        1,
+        "wh_dlc07_brt_inf_peasant_bowmen_1"
+      ],
+      [
+        2,
+        1,
+        "wh_dlc07_brt_inf_spearmen_at_arms_1"
+      ],
+      [
+        2,
+        1,
+        "wh_dlc07_brt_inf_spearmen_at_arms_1"
+      ],
+      [
+        2,
+        1,
+        "wh_main_brt_art_field_trebuchet"
+      ],
+      [
+        2,
+        1,
+        "wh_main_brt_cav_mounted_yeomen_0"
+      ],
+      [
+        2,
+        1,
+        "wh_main_brt_cav_mounted_yeomen_0"
+      ],
+      [
+        2,
+        1,
+        "wh_main_brt_inf_peasant_bowmen"
+      ],
+      [
+        2,
+        1,
+        "wh_main_brt_inf_peasant_bowmen"
+      ],
+      [
+        2,
+        1,
+        "wh_pro04_brt_cav_knights_of_the_realm_ror_0"
+      ],
+      [
+        2,
+        1,
+        "wh_pro04_brt_cav_questing_knights_ror_0"
+      ],
+      [
+        2,
+        1,
+        "wh_pro04_brt_inf_battle_pilgrims_ror_0"
+      ],
+      [
+        2,
+        1,
+        "wh_pro04_brt_inf_foot_squires_ror_0"
+      ]
+    ]
+  },
+  "capture": {
+    "replays": 9,
+    "frames": 9564,
+    "events": 7008,
+    "all_complete": true,
+    "unknown_engine_winners": 5
+  },
+  "dataset_sha256": "306799eb424279c064a8e99b69656bc3d58d34d4a6d5d842f1aaa4bdece18205",
+  "bc": {
+    "samples": 4719,
+    "selected_epochs": 131,
+    "train_samples": 4154,
+    "validation_samples": 565,
+    "validation": {
+      "samples": 565,
+      "cross_entropy": 3.1704368487923547,
+      "exact_accuracy": 0.2,
+      "top5_accuracy": 0.511504424778761,
+      "kind_accuracy": 0.45309734513274336,
+      "attack_exact_accuracy": 0.11173184357541899
+    },
+    "always_continue_accuracy": 0.1982300877571106
+  },
+  "training_totals": {
+    "game_steps": 165,
+    "unit_decisions": 1958,
+    "optimized_game_steps": 64,
+    "optimized_unit_decisions": 765,
+    "updates": 1,
+    "completed_episodes": 3,
+    "wins": 0
+  },
+  "training_runs": [
+    {
+      "id": "conquest-ppo-001",
+      "config": {
+        "train": true,
+        "model": "models/expert-v2/expert-bc.pt",
+        "scenario": {
+          "mode": "conquest",
+          "map": "Glacial Lake",
+          "map_zh": "冰川湖",
+          "verified_in_game_ui": true,
+          "verified_utc": "2026-11-26T04:47:00Z",
+          "difficulty": "normal",
+          "unit_size": "normal",
+          "ticket_limit": 600,
+          "game_time_limit_minutes": 60,
+          "own_faction": "Empire",
+          "enemy_faction": "Bretonnia",
+          "opponent": "built-in AI",
+          "game_version": "9.0.5 Build 51143.4399233",
+          "map_verification_method": "selected Conquest category and Glacial Lake map observed in custom-battle UI",
+          "roster": [
+            [
+              1,
+              1,
+              "wh2_dlc13_emp_cha_huntsmarshal_0"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_hochland_long_rifles"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_hochland_long_rifles_ror"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_spearmen_shields_ror"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh_dlc04_emp_art_hammer_of_the_witches_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_cha_wizard_fire_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_greatswords"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_greatswords"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_halberdiers"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_spearmen_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_spearmen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cav_questing_knights_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cav_royal_pegasus_knights_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cha_prophetess_heavens_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_peasant_bowmen_1"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_spearmen_at_arms_1"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_spearmen_at_arms_1"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_art_field_trebuchet"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_cav_mounted_yeomen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_cav_mounted_yeomen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_inf_peasant_bowmen"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_inf_peasant_bowmen"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_cav_knights_of_the_realm_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_cav_questing_knights_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_inf_battle_pilgrims_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_inf_foot_squires_ror_0"
+            ]
+          ]
+        },
+        "dataset": "demonstrations/processed-v1/dataset.npz",
+        "output": "runs/conquest-ppo-001",
+        "seconds": 3400.0,
+        "episodes": 10000,
+        "dt_ms": 6000,
+        "speed": 6.0,
+        "max_game_seconds": 1200,
+        "rollout": 64,
+        "seed": 117,
+        "restart_first": true,
+        "stochastic_eval": false,
+        "model_sha256": "56637e51c54e79684279760110ce937fffd89e1abebd8b053cab795cf86cc3af",
+        "start_utc": "2026-11-26T05:02:52.853225+00:00",
+        "algorithm": "shared-unit PPO with pooled critic and BC auxiliary loss"
+      },
+      "summary": {
+        "train": true,
+        "game_steps": 102,
+        "unit_decisions": 1218,
+        "updates": 1,
+        "optimized_game_steps": 64,
+        "optimized_unit_decisions": 765,
+        "completed_episodes": 2,
+        "wins": 0,
+        "wall_seconds": 322.98399999999674,
+        "unfinished_episode_steps": 34,
+        "game_mode": "conquest",
+        "map": "Glacial Lake",
+        "origin": {
+          "stage": "behavior_cloning_all_nine",
+          "version": "unit-candidates-v1",
+          "samples": 4719,
+          "replay_groups": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "selected_epochs": 131,
+          "dataset_sha256": "306799eb424279c064a8e99b69656bc3d58d34d4a6d5d842f1aaa4bdece18205",
+          "validation_before_refit": {
+            "samples": 565,
+            "cross_entropy": 3.1704368487923547,
+            "exact_accuracy": 0.2,
+            "top5_accuracy": 0.511504424778761,
+            "kind_accuracy": 0.45309734513274336,
+            "attack_exact_accuracy": 0.11173184357541899
+          },
+          "seed": 117,
+          "source": "inferred real replay commands"
+        }
+      },
+      "episodes": [
+        {
+          "episode": 1,
+          "session": "1795669376_table00000001F96B0F68",
+          "steps": 31,
+          "game_seconds": 192.0,
+          "winner": 2,
+          "player_alliance": 1,
+          "win": false,
+          "terminal": true,
+          "truncated": false,
+          "return": -0.9804391397179371,
+          "actions": {
+            "move": 106,
+            "continue": 131,
+            "attack": 128,
+            "capture": 2
+          },
+          "own_mean_hp": 0.27998440100678534,
+          "own_remaining_men": 276,
+          "own_unbroken_units": 0,
+          "enemy_mean_hp": 0.5456187983353927,
+          "enemy_remaining_men": 413,
+          "enemy_unbroken_units": 15,
+          "point_owners": [
+            {
+              "id": 0,
+              "owner": 2
+            }
+          ]
+        },
+        {
+          "episode": 2,
+          "session": "1795669504_table00000000EE9BE320",
+          "steps": 37,
+          "game_seconds": 231.9,
+          "winner": 2,
+          "player_alliance": 1,
+          "win": false,
+          "terminal": true,
+          "truncated": false,
+          "return": -1.0342873592801125,
+          "actions": {
+            "attack": 174,
+            "capture": 3,
+            "move": 112,
+            "continue": 142
+          },
+          "own_mean_hp": 0.25164532821093355,
+          "own_remaining_men": 212,
+          "own_unbroken_units": 0,
+          "enemy_mean_hp": 0.41450275431076683,
+          "enemy_remaining_men": 304,
+          "enemy_unbroken_units": 13,
+          "point_owners": [
+            {
+              "id": 0,
+              "owner": 1
+            }
+          ]
+        }
+      ],
+      "updates": [
+        {
+          "update": 1,
+          "total_steps": 64,
+          "policy_loss": -0.002715633250772953,
+          "value_loss": 0.10000749642495066,
+          "entropy": 2.7081377282738686,
+          "bc_loss": 2.947233334183693,
+          "approx_kl": 0.0018287034290551674,
+          "clip_fraction": 0.09752790906350128,
+          "optimizer_batches": 32,
+          "epochs_started": 4,
+          "game_steps": 64,
+          "unit_decisions": 765
+        }
+      ],
+      "checkpoint_sha256": {
+        "interrupted.pt": "b8aa8a4ccbd106b0a7b079e0a426aabe4a8b8bc264851b3a0cbbbc6e315875cf",
+        "latest.pt": "126a07b5db2cbb92eac28091b6956ca95fc73b9106087dc63f5ce2161d38d84f"
+      }
+    },
+    {
+      "id": "conquest-ppo-002",
+      "config": {
+        "train": true,
+        "model": "runs/conquest-ppo-001/interrupted.pt",
+        "scenario": {
+          "mode": "conquest",
+          "map": "Glacial Lake",
+          "map_zh": "冰川湖",
+          "verified_in_game_ui": true,
+          "verified_utc": "2026-11-26T04:47:00Z",
+          "difficulty": "normal",
+          "unit_size": "normal",
+          "ticket_limit": 600,
+          "game_time_limit_minutes": 60,
+          "own_faction": "Empire",
+          "enemy_faction": "Bretonnia",
+          "opponent": "built-in AI",
+          "game_version": "9.0.5 Build 51143.4399233",
+          "map_verification_method": "selected Conquest category and Glacial Lake map observed in custom-battle UI",
+          "roster": [
+            [
+              1,
+              1,
+              "wh2_dlc13_emp_cha_huntsmarshal_0"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_hochland_long_rifles"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_hochland_long_rifles_ror"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_spearmen_shields_ror"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh_dlc04_emp_art_hammer_of_the_witches_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_cha_wizard_fire_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_greatswords"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_greatswords"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_halberdiers"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_spearmen_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_spearmen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cav_questing_knights_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cav_royal_pegasus_knights_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cha_prophetess_heavens_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_peasant_bowmen_1"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_spearmen_at_arms_1"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_spearmen_at_arms_1"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_art_field_trebuchet"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_cav_mounted_yeomen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_cav_mounted_yeomen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_inf_peasant_bowmen"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_inf_peasant_bowmen"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_cav_knights_of_the_realm_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_cav_questing_knights_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_inf_battle_pilgrims_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_inf_foot_squires_ror_0"
+            ]
+          ]
+        },
+        "dataset": "demonstrations/processed-v1/dataset.npz",
+        "output": "runs/conquest-ppo-002",
+        "seconds": 3000.0,
+        "episodes": 10000,
+        "dt_ms": 6000,
+        "speed": 6.0,
+        "max_game_seconds": 1200,
+        "rollout": 64,
+        "seed": 118,
+        "restart_first": true,
+        "stochastic_eval": false,
+        "model_sha256": "b8aa8a4ccbd106b0a7b079e0a426aabe4a8b8bc264851b3a0cbbbc6e315875cf",
+        "start_utc": "2026-11-26T05:09:16.618290+00:00",
+        "algorithm": "shared-unit PPO with pooled critic and BC auxiliary loss"
+      },
+      "summary": {
+        "train": true,
+        "game_steps": 63,
+        "unit_decisions": 740,
+        "optimized_game_steps": 0,
+        "optimized_unit_decisions": 0,
+        "updates": 0,
+        "completed_episodes": 1,
+        "wins": 0,
+        "running": true
+      },
+      "episodes": [
+        {
+          "episode": 1,
+          "session": "1795669888_table00000001F96E4038",
+          "steps": 37,
+          "game_seconds": 232.3,
+          "winner": 2,
+          "player_alliance": 1,
+          "win": false,
+          "terminal": true,
+          "truncated": false,
+          "return": -0.9553124122137489,
+          "actions": {
+            "move": 101,
+            "attack": 158,
+            "continue": 156,
+            "capture": 5
+          },
+          "own_mean_hp": 0.20959789449205724,
+          "own_remaining_men": 170,
+          "own_unbroken_units": 0,
+          "enemy_mean_hp": 0.4134176146239046,
+          "enemy_remaining_men": 301,
+          "enemy_unbroken_units": 11,
+          "point_owners": [
+            {
+              "id": 0,
+              "owner": 2
+            }
+          ]
+        }
+      ],
+      "updates": [],
+      "checkpoint_sha256": {}
+    }
+  ],
+  "frozen_evaluations": [
+    {
+      "id": "bc-eval-001",
+      "config": {
+        "train": false,
+        "model": "models/expert-v1/expert-bc.pt",
+        "scenario": {
+          "mode": "conquest",
+          "map": "Glacial Lake",
+          "map_zh": "冰川湖",
+          "verified_in_game_ui": true,
+          "verified_utc": "2026-11-26T04:47:00Z",
+          "difficulty": "normal",
+          "unit_size": "normal",
+          "ticket_limit": 600,
+          "game_time_limit_minutes": 60,
+          "own_faction": "Empire",
+          "enemy_faction": "Bretonnia",
+          "opponent": "built-in AI",
+          "game_version": "9.0.5 Build 51143.4399233",
+          "map_verification_method": "selected Conquest category and Glacial Lake map observed in custom-battle UI",
+          "roster": [
+            [
+              1,
+              1,
+              "wh2_dlc13_emp_cha_huntsmarshal_0"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_hochland_long_rifles"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_hochland_long_rifles_ror"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_spearmen_shields_ror"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh_dlc04_emp_art_hammer_of_the_witches_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_cha_wizard_fire_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_greatswords"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_greatswords"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_halberdiers"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_spearmen_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_spearmen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cav_questing_knights_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cav_royal_pegasus_knights_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cha_prophetess_heavens_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_peasant_bowmen_1"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_spearmen_at_arms_1"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_spearmen_at_arms_1"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_art_field_trebuchet"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_cav_mounted_yeomen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_cav_mounted_yeomen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_inf_peasant_bowmen"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_inf_peasant_bowmen"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_cav_knights_of_the_realm_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_cav_questing_knights_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_inf_battle_pilgrims_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_inf_foot_squires_ror_0"
+            ]
+          ]
+        },
+        "dataset": "demonstrations/processed-v1/dataset.npz",
+        "output": "runs/bc-eval-001",
+        "seconds": 3600,
+        "episodes": 2,
+        "dt_ms": 6000,
+        "speed": 6.0,
+        "max_game_seconds": 1200,
+        "rollout": 64,
+        "seed": 117,
+        "restart_first": false,
+        "stochastic_eval": false,
+        "model_sha256": "4de2766cb16ccb47fa9a018c5113475f04a7c069f124afffc004f1dbc0e88bb7",
+        "start_utc": "2026-11-26T04:47:28.631332+00:00",
+        "algorithm": "shared-unit PPO with pooled critic and BC auxiliary loss"
+      },
+      "summary": {
+        "train": false,
+        "game_steps": 67,
+        "unit_decisions": 767,
+        "updates": 0,
+        "optimized_game_steps": 0,
+        "optimized_unit_decisions": 0,
+        "completed_episodes": 2,
+        "wins": 0,
+        "wall_seconds": 174.2340000000113,
+        "unfinished_episode_steps": 0,
+        "game_mode": "conquest",
+        "map": "Glacial Lake",
+        "origin": {
+          "stage": "behavior_cloning_all_nine",
+          "version": "unit-candidates-v1",
+          "samples": 4719,
+          "replay_groups": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "selected_epochs": 60,
+          "dataset_sha256": "306799eb424279c064a8e99b69656bc3d58d34d4a6d5d842f1aaa4bdece18205",
+          "validation_before_refit": {
+            "samples": 565,
+            "cross_entropy": 3.334853566273124,
+            "exact_accuracy": 0.18938053097345134,
+            "top5_accuracy": 0.4300884955752212,
+            "kind_accuracy": 0.3345132743362832,
+            "attack_exact_accuracy": 0.061452513966480445
+          },
+          "seed": 117,
+          "source": "inferred real replay commands"
+        }
+      },
+      "episodes": [
+        {
+          "episode": 1,
+          "session": "1795668480_table00000000EE9D1AE8",
+          "steps": 37,
+          "game_seconds": 228.5,
+          "winner": 2,
+          "player_alliance": 1,
+          "win": false,
+          "terminal": true,
+          "truncated": false,
+          "return": -0.9947066902704678,
+          "actions": {
+            "move": 6,
+            "continue": 394,
+            "attack": 33,
+            "capture": 1
+          },
+          "own_mean_hp": 0.27478943703075276,
+          "own_remaining_men": 284,
+          "own_unbroken_units": 0,
+          "enemy_mean_hp": 0.5047098367164519,
+          "enemy_remaining_men": 288,
+          "enemy_unbroken_units": 9,
+          "point_owners": [
+            {
+              "id": 0,
+              "owner": 2
+            }
+          ]
+        },
+        {
+          "episode": 2,
+          "session": "1795668608_table0000000182A94568",
+          "steps": 30,
+          "game_seconds": 185.9,
+          "winner": 2,
+          "player_alliance": 1,
+          "win": false,
+          "terminal": true,
+          "truncated": false,
+          "return": -0.985763133766689,
+          "actions": {
+            "move": 8,
+            "continue": 298,
+            "attack": 27
+          },
+          "own_mean_hp": 0.3074719103483071,
+          "own_remaining_men": 292,
+          "own_unbroken_units": 0,
+          "enemy_mean_hp": 0.48961334555808983,
+          "enemy_remaining_men": 327,
+          "enemy_unbroken_units": 12,
+          "point_owners": [
+            {
+              "id": 0,
+              "owner": 2
+            }
+          ]
+        }
+      ],
+      "updates": [],
+      "checkpoint_sha256": {}
+    },
+    {
+      "id": "bc-stochastic-eval-001",
+      "config": {
+        "train": false,
+        "model": "models/expert-v1/expert-bc.pt",
+        "scenario": {
+          "mode": "conquest",
+          "map": "Glacial Lake",
+          "map_zh": "冰川湖",
+          "verified_in_game_ui": true,
+          "verified_utc": "2026-11-26T04:47:00Z",
+          "difficulty": "normal",
+          "unit_size": "normal",
+          "ticket_limit": 600,
+          "game_time_limit_minutes": 60,
+          "own_faction": "Empire",
+          "enemy_faction": "Bretonnia",
+          "opponent": "built-in AI",
+          "game_version": "9.0.5 Build 51143.4399233",
+          "map_verification_method": "selected Conquest category and Glacial Lake map observed in custom-battle UI",
+          "roster": [
+            [
+              1,
+              1,
+              "wh2_dlc13_emp_cha_huntsmarshal_0"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_hochland_long_rifles"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_hochland_long_rifles_ror"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_spearmen_shields_ror"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh_dlc04_emp_art_hammer_of_the_witches_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_cha_wizard_fire_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_greatswords"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_greatswords"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_halberdiers"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_spearmen_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_spearmen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cav_questing_knights_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cav_royal_pegasus_knights_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cha_prophetess_heavens_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_peasant_bowmen_1"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_spearmen_at_arms_1"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_spearmen_at_arms_1"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_art_field_trebuchet"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_cav_mounted_yeomen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_cav_mounted_yeomen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_inf_peasant_bowmen"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_inf_peasant_bowmen"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_cav_knights_of_the_realm_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_cav_questing_knights_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_inf_battle_pilgrims_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_inf_foot_squires_ror_0"
+            ]
+          ]
+        },
+        "dataset": "demonstrations/processed-v1/dataset.npz",
+        "output": "runs/bc-stochastic-eval-001",
+        "seconds": 3600,
+        "episodes": 2,
+        "dt_ms": 6000,
+        "speed": 6.0,
+        "max_game_seconds": 1200,
+        "rollout": 64,
+        "seed": 117,
+        "restart_first": false,
+        "stochastic_eval": true,
+        "model_sha256": "4de2766cb16ccb47fa9a018c5113475f04a7c069f124afffc004f1dbc0e88bb7",
+        "start_utc": "2026-11-26T04:52:16.616246+00:00",
+        "algorithm": "shared-unit PPO with pooled critic and BC auxiliary loss"
+      },
+      "summary": {
+        "train": false,
+        "game_steps": 61,
+        "unit_decisions": 699,
+        "updates": 0,
+        "optimized_game_steps": 0,
+        "optimized_unit_decisions": 0,
+        "completed_episodes": 2,
+        "wins": 0,
+        "wall_seconds": 136.04700000000594,
+        "unfinished_episode_steps": 0,
+        "game_mode": "conquest",
+        "map": "Glacial Lake",
+        "origin": {
+          "stage": "behavior_cloning_all_nine",
+          "version": "unit-candidates-v1",
+          "samples": 4719,
+          "replay_groups": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "selected_epochs": 60,
+          "dataset_sha256": "306799eb424279c064a8e99b69656bc3d58d34d4a6d5d842f1aaa4bdece18205",
+          "validation_before_refit": {
+            "samples": 565,
+            "cross_entropy": 3.334853566273124,
+            "exact_accuracy": 0.18938053097345134,
+            "top5_accuracy": 0.4300884955752212,
+            "kind_accuracy": 0.3345132743362832,
+            "attack_exact_accuracy": 0.061452513966480445
+          },
+          "seed": 117,
+          "source": "inferred real replay commands"
+        }
+      },
+      "episodes": [
+        {
+          "episode": 1,
+          "session": "1795668736_table00000000EE9BF0E0",
+          "steps": 31,
+          "game_seconds": 193.7,
+          "winner": 2,
+          "player_alliance": 1,
+          "win": false,
+          "terminal": true,
+          "truncated": false,
+          "return": -0.9817466812461231,
+          "actions": {
+            "move": 114,
+            "continue": 97,
+            "attack": 126,
+            "capture": 3
+          },
+          "own_mean_hp": 0.2647609922569249,
+          "own_remaining_men": 212,
+          "own_unbroken_units": 0,
+          "enemy_mean_hp": 0.6692320088545494,
+          "enemy_remaining_men": 449,
+          "enemy_unbroken_units": 15,
+          "point_owners": [
+            {
+              "id": 0,
+              "owner": 2
+            }
+          ]
+        },
+        {
+          "episode": 2,
+          "session": "1795668864_table000000012F865EB8",
+          "steps": 30,
+          "game_seconds": 186.3,
+          "winner": 2,
+          "player_alliance": 1,
+          "win": false,
+          "terminal": true,
+          "truncated": false,
+          "return": -0.9670720250997193,
+          "actions": {
+            "move": 124,
+            "continue": 114,
+            "capture": 5,
+            "attack": 116
+          },
+          "own_mean_hp": 0.2641411400400106,
+          "own_remaining_men": 212,
+          "own_unbroken_units": 0,
+          "enemy_mean_hp": 0.6738212262590729,
+          "enemy_remaining_men": 453,
+          "enemy_unbroken_units": 14,
+          "point_owners": [
+            {
+              "id": 0,
+              "owner": 2
+            }
+          ]
+        }
+      ],
+      "updates": [],
+      "checkpoint_sha256": {}
+    },
+    {
+      "id": "bc-v2-eval-001",
+      "config": {
+        "train": false,
+        "model": "models/expert-v2/expert-bc.pt",
+        "scenario": {
+          "mode": "conquest",
+          "map": "Glacial Lake",
+          "map_zh": "冰川湖",
+          "verified_in_game_ui": true,
+          "verified_utc": "2026-11-26T04:47:00Z",
+          "difficulty": "normal",
+          "unit_size": "normal",
+          "ticket_limit": 600,
+          "game_time_limit_minutes": 60,
+          "own_faction": "Empire",
+          "enemy_faction": "Bretonnia",
+          "opponent": "built-in AI",
+          "game_version": "9.0.5 Build 51143.4399233",
+          "map_verification_method": "selected Conquest category and Glacial Lake map observed in custom-battle UI",
+          "roster": [
+            [
+              1,
+              1,
+              "wh2_dlc13_emp_cha_huntsmarshal_0"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_hochland_long_rifles"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_hochland_long_rifles_ror"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc25_emp_inf_spearmen_shields_ror"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh3_dlc29_emp_cav_knights_panther"
+            ],
+            [
+              1,
+              1,
+              "wh_dlc04_emp_art_hammer_of_the_witches_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_cha_wizard_fire_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_greatswords"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_greatswords"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_halberdiers"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_spearmen_0"
+            ],
+            [
+              1,
+              1,
+              "wh_main_emp_inf_spearmen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cav_questing_knights_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cav_royal_pegasus_knights_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_cha_prophetess_heavens_0"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_peasant_bowmen_1"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_spearmen_at_arms_1"
+            ],
+            [
+              2,
+              1,
+              "wh_dlc07_brt_inf_spearmen_at_arms_1"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_art_field_trebuchet"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_cav_mounted_yeomen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_cav_mounted_yeomen_0"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_inf_peasant_bowmen"
+            ],
+            [
+              2,
+              1,
+              "wh_main_brt_inf_peasant_bowmen"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_cav_knights_of_the_realm_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_cav_questing_knights_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_inf_battle_pilgrims_ror_0"
+            ],
+            [
+              2,
+              1,
+              "wh_pro04_brt_inf_foot_squires_ror_0"
+            ]
+          ]
+        },
+        "dataset": "demonstrations/processed-v1/dataset.npz",
+        "output": "runs/bc-v2-eval-001",
+        "seconds": 3600,
+        "episodes": 2,
+        "dt_ms": 6000,
+        "speed": 6.0,
+        "max_game_seconds": 1200,
+        "rollout": 64,
+        "seed": 117,
+        "restart_first": false,
+        "stochastic_eval": false,
+        "model_sha256": "56637e51c54e79684279760110ce937fffd89e1abebd8b053cab795cf86cc3af",
+        "start_utc": "2026-11-26T04:57:26.571401+00:00",
+        "algorithm": "shared-unit PPO with pooled critic and BC auxiliary loss"
+      },
+      "summary": {
+        "train": false,
+        "game_steps": 96,
+        "unit_decisions": 1011,
+        "updates": 0,
+        "optimized_game_steps": 0,
+        "optimized_unit_decisions": 0,
+        "completed_episodes": 2,
+        "wins": 0,
+        "wall_seconds": 300.375,
+        "unfinished_episode_steps": 0,
+        "game_mode": "conquest",
+        "map": "Glacial Lake",
+        "origin": {
+          "stage": "behavior_cloning_all_nine",
+          "version": "unit-candidates-v1",
+          "samples": 4719,
+          "replay_groups": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "selected_epochs": 131,
+          "dataset_sha256": "306799eb424279c064a8e99b69656bc3d58d34d4a6d5d842f1aaa4bdece18205",
+          "validation_before_refit": {
+            "samples": 565,
+            "cross_entropy": 3.1704368487923547,
+            "exact_accuracy": 0.2,
+            "top5_accuracy": 0.511504424778761,
+            "kind_accuracy": 0.45309734513274336,
+            "attack_exact_accuracy": 0.11173184357541899
+          },
+          "seed": 117,
+          "source": "inferred real replay commands"
+        }
+      },
+      "episodes": [
+        {
+          "episode": 1,
+          "session": "1795668992_table00000000EE96B4E0",
+          "steps": 41,
+          "game_seconds": 256.2,
+          "winner": 2,
+          "player_alliance": 1,
+          "win": false,
+          "terminal": true,
+          "truncated": false,
+          "return": -0.9723887953886263,
+          "actions": {
+            "move": 13,
+            "attack": 35,
+            "continue": 422
+          },
+          "own_mean_hp": 0.1653698725692396,
+          "own_remaining_men": 188,
+          "own_unbroken_units": 0,
+          "enemy_mean_hp": 0.30679378844797567,
+          "enemy_remaining_men": 193,
+          "enemy_unbroken_units": 10,
+          "point_owners": [
+            {
+              "id": 0,
+              "owner": 2
+            }
+          ]
+        },
+        {
+          "episode": 2,
+          "session": "1795669248_table000000012FA14748",
+          "steps": 55,
+          "game_seconds": 342.6,
+          "winner": 2,
+          "player_alliance": 1,
+          "win": false,
+          "terminal": true,
+          "truncated": false,
+          "return": -1.000127050546289,
+          "actions": {
+            "move": 15,
+            "attack": 48,
+            "continue": 478
+          },
+          "own_mean_hp": 0.14190077083185368,
+          "own_remaining_men": 174,
+          "own_unbroken_units": 0,
+          "enemy_mean_hp": 0.23351127789779147,
+          "enemy_remaining_men": 147,
+          "enemy_unbroken_units": 8,
+          "point_owners": [
+            {
+              "id": 0,
+              "owner": 0
+            }
+          ]
+        }
+      ],
+      "updates": [],
+      "checkpoint_sha256": {}
+    }
+  ],
+  "limitations": [
+    "Inferred coarse labels, not exact player input.",
+    "Final BC refit includes all nine games; no independent held-out test set.",
+    "Built-in AI opponent, not PvP; small fixed-scenario experiment.",
+    "Battle-end restarts currently assisted through the game UI.",
+    "conquest-ppo-001 stopped on a terminal-state race; 38 collected steps were not optimized. Weights resumed in conquest-ppo-002.",
+    "No abilities, spells, items, army selection, self-play, distributed training or multiplayer synchronization."
+  ]
+}
