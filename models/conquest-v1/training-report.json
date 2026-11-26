@@ -1,0 +1,20 @@
+{
+  "stage": "ppo_after_nine_replays",
+  "selected_run": "conquest-ppo-004",
+  "selection_method": "last checkpoint at bounded training cutoff; not selected by evaluation wins",
+  "policy_sha256": "c52c735fdc3ce9ca10b3418fdadc9a76810d4915e5d8a523bc968ea50bcdf440",
+  "training_totals": {
+    "game_steps": 912,
+    "unit_decisions": 10361,
+    "optimized_game_steps": 846,
+    "optimized_unit_decisions": 9625,
+    "updates": 14,
+    "completed_episodes": 27,
+    "wins": 0
+  },
+  "game_mode": "conquest",
+  "map": "Glacial Lake",
+  "dataset_sha256": "306799eb424279c064a8e99b69656bc3d58d34d4a6d5d842f1aaa4bdece18205",
+  "competitive_readiness": "not demonstrated",
+  "full_report": "docs/reports/experiment-20261126.json"
+}

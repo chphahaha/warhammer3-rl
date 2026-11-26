@@ -24,6 +24,18 @@
     {
       "file": "models/expert-v2/expert-bc.pt",
       "sha256": "56637e51c54e79684279760110ce937fffd89e1abebd8b053cab795cf86cc3af"
+    },
+    {
+      "file": "models/conquest-v1/checkpoint-audit.json",
+      "sha256": "30408782c0317c7a90efe877cf4cb979cc106494e606f7a3c08fe8b312736889"
+    },
+    {
+      "file": "models/conquest-v1/policy.pt",
+      "sha256": "c52c735fdc3ce9ca10b3418fdadc9a76810d4915e5d8a523bc968ea50bcdf440"
+    },
+    {
+      "file": "models/conquest-v1/training-report.json",
+      "sha256": "bcfc6178426252e6f30a918c064643d89b056e18b4afb65a5f2c31941908f73b"
     }
   ]
 }

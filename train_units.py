@@ -57,12 +57,15 @@ def main(args):
         raise ValueError('Use a new empty output directory for each experiment')
     args.output.mkdir(parents=True,exist_ok=True)
     config={**vars(args),'model_sha256':hashlib.sha256(args.model.read_bytes()).hexdigest(),'scenario':scenario,
-            'start_utc':datetime.now(timezone.utc).isoformat(),'algorithm':'shared-unit PPO with pooled critic and BC auxiliary loss'}
+            'start_utc':datetime.now(timezone.utc).isoformat(),'algorithm':'shared-unit PPO with pooled critic and BC auxiliary loss',
+            'dataset_sha256':hashlib.sha256(args.dataset.read_bytes()).hexdigest() if args.train else None,
+            'source_sha256':{name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in
+                ('bridge.py','train_units.py','unit_policy.py','unit_ppo.py','mod/codex_private_rl_bridge.lua')}}
     (args.output/'config.json').write_text(json.dumps(config,default=str,ensure_ascii=False,indent=2),encoding='utf-8')
     bridge=Bridge(); rows=[]; total_steps=0; updates=0; episodes=0; decisions=0; completed=[]
     optimized_steps=0; optimized_decisions=0
     start=time.monotonic(); cutoff=start+args.seconds; first=True; base_roster=None; state=None
-    current_return=0.; episode_steps=0; episode_finished=False
+    current_return=0.; episode_steps=0; episode_finished=False; completed_normally=False
     def save(tag):
         if args.train:
             meta={'stage':'ppo_after_nine_replays','parent_model_sha256':config['model_sha256'],'origin':origin,
@@ -133,9 +136,11 @@ def main(args):
                 append(args.output/'updates.jsonl',{'update':updates,'total_steps':total_steps,'partial_rollout':True,**report})
                 rows=[]
             save('final')
+            completed_normally=True
     finally:
         save('interrupted' if rows else 'checkpoint')
         summary={'train':args.train,'game_steps':total_steps,'unit_decisions':decisions,'updates':updates,
+                 'completed_normally':completed_normally,'finished_utc':datetime.now(timezone.utc).isoformat(),
                  'optimized_game_steps':optimized_steps,'optimized_unit_decisions':optimized_decisions,
                  'completed_episodes':episodes,'wins':sum(r['win'] for r in completed),'wall_seconds':time.monotonic()-start,
                  'unfinished_episode_steps':0 if episode_finished else episode_steps,

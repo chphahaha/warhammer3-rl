@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-11-26T05:13:09.674817+00:00",
-  "stage": "training_in_progress",
+  "updated_utc": "2026-11-26T06:05:28.539729+00:00",
+  "stage": "two_hour_experiment_completed",
   "game_mode": "conquest",
   "map": "Glacial Lake",
   "competitive_readiness": "not demonstrated",
@@ -9,12 +9,12 @@
   "bc_model": "models/expert-v2/expert-bc.pt",
   "bc_selected_epochs": 131,
   "training": {
-    "game_steps": 165,
-    "unit_decisions": 1958,
-    "optimized_game_steps": 64,
-    "optimized_unit_decisions": 765,
-    "updates": 1,
-    "completed_episodes": 3,
+    "game_steps": 912,
+    "unit_decisions": 10361,
+    "optimized_game_steps": 846,
+    "optimized_unit_decisions": 9625,
+    "updates": 14,
+    "completed_episodes": 27,
     "wins": 0
   },
   "report": "docs/reports/experiment-20261126.json",
@@ -25,6 +25,9 @@
     "Built-in AI opponent, not PvP; small fixed-scenario experiment.",
     "Battle-end restarts currently assisted through the game UI.",
     "conquest-ppo-001 stopped on a terminal-state race; 38 collected steps were not optimized. Weights resumed in conquest-ppo-002.",
+    "conquest-ppo-003 reached the 180-second restart wait timeout; 28 collected steps were not optimized. Saved weights resumed in conquest-ppo-004.",
     "No abilities, spells, items, army selection, self-play, distributed training or multiplayer synchronization."
-  ]
+  ],
+  "ppo_model": "models/conquest-v1/policy.pt",
+  "human_report": "docs/reports/two-hour-progress-20261126.md"
 }

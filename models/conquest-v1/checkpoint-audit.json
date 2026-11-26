@@ -1,0 +1,11 @@
+{
+  "bc_sha256": "56637e51c54e79684279760110ce937fffd89e1abebd8b053cab795cf86cc3af",
+  "model_sha256": "c52c735fdc3ce9ca10b3418fdadc9a76810d4915e5d8a523bc968ea50bcdf440",
+  "all_parameters_finite": true,
+  "parameter_count": 18818,
+  "stage": "ppo_after_nine_replays",
+  "actor_absolute_parameter_change": 17.637641847133636,
+  "actor_max_parameter_change": 0.014944791793823242,
+  "critic_absolute_parameter_change": 60.067461530677974,
+  "critic_max_parameter_change": 0.03202494978904724
+}

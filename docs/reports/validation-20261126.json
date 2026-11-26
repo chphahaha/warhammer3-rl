@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "training_runs_checked": 4,
+  "evaluation_runs_checked": 6,
+  "all_episode_results_from_engine": true,
+  "frozen_model_hashes_unchanged": true,
+  "dataset_sha256_matches": true,
+  "counts_match_original_logs": true
+}

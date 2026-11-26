@@ -4,6 +4,8 @@
 
 这是早期研究原型，**尚未达到比赛水平**。九场高手回放已经在游戏中播放并采集双方状态：9,564 帧、7,008 条命令事件，推断出 4,719 条粗粒度动作样本。完成整场划分验证和九场重训后，使用共享单位策略进行真实游戏 PPO 微调。实测结果见 [STATUS.json](STATUS.json)，算法与数据边界见 [docs/EXPERT_PIPELINE.md](docs/EXPERT_PIPELINE.md)。旧版 7 宏普通陆战模型仅作历史保留。
 
+[两小时进展报告](docs/reports/two-hour-progress-20261126.md)记录回放学习指标、实际优化步数、冻结模型对照和训练中断。v0.2.0 同时包含九场 BC 权重和本轮最终 PPO 权重。
+
 ## 在另一台电脑部署
 
 运行游戏需要 Windows x64、Steam 版 Warhammer III 和相应的游戏内容。每台电脑独立安装游戏；该仓库提供代码与模型，不包含游戏本体。当前真实游戏验证版本为 **9.0.5 Build 51143.4399233**；其他版本需要重新验证脚本和录像兼容性。
@@ -72,12 +74,16 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1 -SkipGame
 .\run.ps1 evaluate-units --model models/expert-v2/expert-bc.pt --output runs/my-pc-bc-eval --episodes 2
 ~~~
 
+要评估本轮 PPO 权重，将模型参数换为 `--model models/conquest-v1/policy.pt`，并使用新的输出目录。若当前已在战斗或结果页，另加 `--restart-first`。模型比较结果见进展报告，发布最终权重不表示其优于 BC。
+
 强化学习还需要本机处理数据 `demonstrations/processed-v1/dataset.npz`，用于 BC 辅助损失。该数据不随源码分发：从已采集机器复制这一指定文件，或按照专家流程重新采集与处理。然后执行：
 
 ~~~powershell
 .\run.ps1 train-units --model models/expert-v2/expert-bc.pt --output runs/my-pc-ppo --restart-first --seconds 3600
 .\run.ps1 evaluate-units --model runs/my-pc-ppo/final.pt --output runs/my-pc-ppo-eval --restart-first --episodes 2
 ~~~
+
+从本轮 PPO 权重继续实验时，将训练命令的源模型换为 `models/conquest-v1/policy.pt`。这是权重续训；优化器和未完成 rollout 不随检查点恢复。
 
 每次实验使用新目录，防止覆盖。策略控制移动、攻击、停止、继续命令和向据点移动；技能与法术尚未实现。重新加载会话后会核对阵容，地图目前依赖 UI 核验。若自动重开未生效，需要在游戏结束弹窗点击“重新开始”；脚本等待新会话，超时会停止并保存检查点。
 

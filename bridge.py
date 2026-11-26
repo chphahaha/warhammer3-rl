@@ -56,15 +56,9 @@ class Bridge:
         if state['mode'] != 'train' or state['multiplayer']:
             raise RuntimeError('Reset requires a single-player custom battle in train mode')
         if restart:
-            # The outcome becomes known during VictoryCountdown; restarting is
-            # only reliable once the result phase has finished opening.
-            if state['terminal'] and state['phase'] != 'Complete':
-                state = self.wait(lambda s: s['phase'] == 'Complete', timeout=30)
-            if state['terminal']:
-                # Allow the result panel to settle before requesting a restart.
-                # Success still requires observing a different battle session.
-                time.sleep(2)
-                state = self.read()
+            # Restart as soon as the terminal observation has been consumed.
+            # Waiting for Complete can leave RestartBattle ignored by the engine.
+            # Success still requires observing a new session, not just an ack.
             self.send(state, 'reset')
             state = self.wait(lambda s: s['session'] != state['session'], timeout=180)
         state = self.wait(lambda s: s['phase'] in ('Deployment','Deployed'))

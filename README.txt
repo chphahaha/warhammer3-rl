@@ -40,6 +40,8 @@
   unit_policy.py / unit_ppo.py / train_units.py：共享单位策略、PPO 和实战训练/评估。
   capture_catalog.py / prepare_experts.py / behavior_clone.py：回放归档、标签推断和行为克隆。
   models/expert-v2：九场行为克隆权重、七场验证权重及指标。
+  models/conquest-v1/policy.pt：本轮最终 PPO 权重，用于继续实验，尚未证明优于 BC。
+  docs/reports/two-hour-progress-20261126.md：两小时进展、训练计数与冻结对照。
   models/manifest.json：选定模型及报告哈希。
   models/land-baseline-002.zip：旧版普通陆战 7 宏历史模型，不能与新模型混用。
   docs/EXPERT_PIPELINE.md：算法、数据来源、验证拆分和当前限制。
